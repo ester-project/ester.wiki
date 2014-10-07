@@ -16,37 +16,45 @@ The performance of the ESTER code depends strongly on LAPACK. To get the best re
 
 ## Installation
 
-The current version of the ESTER code can be downloaded using svn from the project server by doing:
-`$ svn checkout http://ester-project.googlecode.com/svn/trunk/ ester`
+The current version of the ESTER code can be downloaded using git from the project server by doing:
 
-or from the project website http://code.google.com/p/ester-project.
+`git clone https://github.com/ester-project/ester.git`
 
-The first step is to create the file make.inc in the directory src from the two examples that are included, make.inc.icc and make.inc.gcc, for the Intel compiler and the GNU compiler respectively. After setting the appropriate values for the compilation, we must start by doing:
+or from the project website `http://code.google.com/p/ester-project`.
+
+The first step is to create the file `make.inc` in the directory `src` from the two examples that are included, `make.inc.icc` and `make.inc.gcc`, for the Intel compiler and the GNU compiler respectively. After setting the appropriate values for the compilation, we must start by doing:
+
 `ester/src$ make tables`
 
 This will build some third-party libraries included in the distribution and initialize the tables of opacity and equation of state.
 
-We can now build the main program by doing:
+We can now build the main program by running make in the main source directory:
 `ester/src$ make`
 
 To remove intermediate files we can also do:
+
 `ester/src$ make clean`
 
 The main executable is located in ester/bin/. To be able to call ester without including the full path, you can include this directory in your PATH environment variable. Alternatively, you can create a symbolic link in a directory included in your PATH, for example:
+
 `$ ln -s ~/ester/bin/ester ~/bin/ester`
 
 In this example, we are supposing that the ESTER library is located in ~/ester and the directory ~/bin is included in the PATH. If you are interested also in making your own programs using the ESTER library, you can also do:
+
 `$ ln -s ~/ester/bin/ester_build ~/bin/ester_build`
 
 ### Updating the code
 
-In order to update to the last version using svn, from the root directory of the ESTER distribution execute:
-`ester$ svn update`
+In order to update to the last version using git, from the root directory of the ESTER distribution execute:
+
+`ester$ git pull`
 
 Depending on the update, sometimes we can do just:
+
 `ester/src$ make`
 
 from the src directory. But it is safer to clean out the previous installation using:
+
 `ester/src$ make distclean`
 
 and then:
