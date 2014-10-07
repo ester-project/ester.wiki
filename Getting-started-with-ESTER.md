@@ -29,6 +29,7 @@ The first step is to create the file `make.inc` in the directory `src` from the 
 This will build some third-party libraries included in the distribution and initialize the tables of opacity and equation of state.
 
 We can now build the main program by running make in the main source directory:
+
 `ester/src$ make`
 
 To remove intermediate files we can also do:
@@ -58,14 +59,17 @@ from the src directory. But it is safer to clean out the previous installation u
 `ester/src$ make distclean`
 
 and then:
+
 `ester/src$ make tables; make`
 
 ## Checking the installation
 
 To check the functionality of the program we are going to calculate the structure of a star using the default values for the parameters. First we calculate the structure of the corresponding 1D non-rotating star. Change to your working directory and execute:
+
 `$ ester 1d`
 
 Then we use the output file (by default star.out) as the starting point for the 2D calculation:
+
 `$ ester 2d -i star.out -Omega_bk 0.5`
 
 ## Using the library
