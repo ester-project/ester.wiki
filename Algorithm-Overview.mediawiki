@@ -1,0 +1,12 @@
+==Newton Method==
+ESTER uses a Newton's method to solve a set of PDEs. Solving the PDE:
+
+<math>L(u) = 0</math>
+
+with Newton method is done by refining an initial guessed solution by solving:
+
+<math>J_L(\delta u) = -L(u)</math>
+
+And updating the solution with
+
+<math>u = u + \delta u</math>
