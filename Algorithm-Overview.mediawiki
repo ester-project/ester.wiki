@@ -10,3 +10,5 @@ with Newton method is done by refining an initial guessed solution by solving:
 And updating the solution with
 
 <math>u = u + \delta u</math>
+
+next step
