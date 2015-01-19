@@ -27,6 +27,7 @@ and enter the top source directory:
 ```shell
 $ cd ester-1.0.108
 ```
+You can the proceed to the next step: [configure an ESTER build](#configure).
 
 ### Configure:
 The `configure` script is responsible for detecting you environment (compilers and libraries) and creating the Makefiles accordingly.
