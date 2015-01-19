@@ -46,7 +46,7 @@ You can use the following variables to tune you ESTER installation:
 * `CXXFLAGS`: flags for the C++ compiler
 * `LDFLAGS`: flags for the linker
 
-The following options can enable or disable some ESTER features:
+The following options can enable or disable some ESTER's features:
 * `--enable-hdf5`: enabled HDF5 support (default disabled)
 * `--disable-pgplot`: disable PGPLOT support (default enabled, unless libpgplot is not detected)
 * `--prefix=/some/directory`: install ESTER binaries and library in `/some/directory`
@@ -55,3 +55,11 @@ Here is an example of configure to install ESTER in the `local` of you home dire
 ```shell
 ester/BUILD$ ../configure --prefix=$HOME/local CXX=icpc FC=ifort
 ```
+
+### Installing
+To compile and install ESTER you can run `make` and `make install`:
+```shell
+make
+make install
+```
+`make install` is optional, it will copy ESTER's libraries and binaries into the directory you specified with `--prefix`.
