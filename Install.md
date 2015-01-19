@@ -59,7 +59,7 @@ ester/BUILD$ ../configure --prefix=$HOME/local CXX=icpc FC=ifort
 ### Installing
 To compile and install ESTER you can run `make` and `make install`:
 ```shell
-make
-make install
+ester/BUILD$ make
+ester/BUILD$ make install
 ```
 `make install` is optional, it will copy ESTER's libraries and binaries into the directory you specified with `--prefix`.
