@@ -3,8 +3,7 @@ Clone the repository with:
 ```shell
 $ git clone https://github.com/ester-project/ester.git
 ```
-This will create a directory ester that will contain the source code of ESTER.
-
+This will create a directory named ester that contains the source code of ESTER.
 Go to this directory and run the `bootstrap` script to create the configure.
 
 ```shell
@@ -27,7 +26,7 @@ and enter the top source directory:
 ```shell
 $ cd ester-1.0.108
 ```
-You can the proceed to the next step: [configure an ESTER build](#configure).
+Then, can the proceed to the next step: [configure an ESTER build](#configure).
 
 ### Configure:
 The `configure` script is responsible for detecting you environment (compilers and libraries) and creating the Makefiles accordingly.
@@ -49,7 +48,7 @@ You can use the following variables to tune you ESTER installation:
 The following options can enable or disable some ESTER's features:
 * **`--enable-hdf5`**: enabled HDF5 support (default disabled)
 * **`--disable-pgplot`**: disable PGPLOT support (default enabled, unless libpgplot is not detected)
-* **`--prefix=/some/directory`**: install ESTER binaries and library in `/some/directory`
+* **`--prefix=/some/directory`**: install ESTER binaries and library in `/some/directory` (default is `/usr/local`)
 
 Here is an example of configure to install ESTER in the `local` of you home directory using Intel compilers:
 ```shell
@@ -63,3 +62,5 @@ ester/BUILD$ make
 ester/BUILD$ make install
 ```
 `make install` is optional, it will copy ESTER's libraries and binaries into the directory you specified with `--prefix`.
+
+You can add the directory `$prefix/bin` to you environment variable `PATH` to be able to launch `ester` without the full path to the binary (replace `$prefix` with the directory you used during configure).
