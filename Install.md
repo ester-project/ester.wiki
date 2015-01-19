@@ -50,8 +50,7 @@ The following options can enable or disable some ESTER features:
 * `--disable-pgplot`: disable PGPLOT support (default enabled, unless libpgplot is not detected)
 * `--prefix=/some/directory`: install ESTER binaries and library in `/some/directory`
 
-Here is an example of configure:
+Here is an example of configure to install ESTER in the `local` of you home directory using Intel compilers:
 ```shell
 ester/BUILD$ ../configure --prefix=$HOME/local CXX=icpc FC=ifort
 ```
-This will configure the build in order to use Intel compiler.
