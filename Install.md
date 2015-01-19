@@ -40,16 +40,16 @@ ester/BUILD$ ../configure
 ```
 
 You can use the following variables to tune you ESTER installation:
-* `CXX`: the C++ compiler to use
-* `FC`: the Fortran compiler
-* `LIBS`: libraries to link with (this can be used to select the BLAS and LAPACK implementation of your choice)
-* `CXXFLAGS`: flags for the C++ compiler
-* `LDFLAGS`: flags for the linker
+* **`CXX`**: the C++ compiler to use
+* **`FC`**: the Fortran compiler
+* **`LIBS`**: libraries to link with (this can be used to select the BLAS and LAPACK implementation of your choice)
+* **`CXXFLAGS`**: flags for the C++ compiler
+* **`LDFLAGS`**: flags for the linker
 
 The following options can enable or disable some ESTER's features:
-* `--enable-hdf5`: enabled HDF5 support (default disabled)
-* `--disable-pgplot`: disable PGPLOT support (default enabled, unless libpgplot is not detected)
-* `--prefix=/some/directory`: install ESTER binaries and library in `/some/directory`
+* **`--enable-hdf5`**: enabled HDF5 support (default disabled)
+* **`--disable-pgplot`**: disable PGPLOT support (default enabled, unless libpgplot is not detected)
+* **`--prefix=/some/directory`**: install ESTER binaries and library in `/some/directory`
 
 Here is an example of configure to install ESTER in the `local` of you home directory using Intel compilers:
 ```shell
