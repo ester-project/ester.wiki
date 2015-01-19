@@ -1,0 +1,57 @@
+### From the github repository
+Clone the repository with:
+```shell
+$ git clone https://github.com/ester-project/ester.git
+```
+This will create a directory ester that will contain the source code of ESTER.
+
+Go to this directory and run the `bootstrap` script to create the configure.
+
+```shell
+$ cd ester
+ester$ ./boostrap
+```
+The bootstrap script requires `libtool`, `autoconf` and `automake` to be installed on your system.
+
+After this the `configure` script will be created and you can follow the instructions in the instructions to  [configure an ESTER build](#Configure).
+
+### From a source archive:
+Extract the archive, for example with:
+
+```shell
+$ tar xvzf ester-1.0.108.tar.gz
+```
+
+and enter the top source directory:
+
+```shell
+$ cd ester-1.0.108
+```
+
+### Configure:
+The `configure` script is responsible for detecting you environment (compilers and libraries) and creating the Makefiles accordingly.
+
+It is preferred to build ESTER in a dedicated directory: create a directory, and enter it, then run the `configure` script specifying the path to it:
+```shell
+ester$ mkdir BUILD
+ester/BUILD$ cd BUILD
+ester/BUILD$ ../configure
+```
+
+You can use the following variables to tune you ESTER installation:
+* `CXX`: the C++ compiler to use
+* `FC`: the Fortran compiler
+* `LIBS`: libraries to link with (this can be used to select the BLAS and LAPACK implementation of your choice)
+* `CXXFLAGS`: flags for the C++ compiler
+* `LDFLAGS`: flags for the linker
+
+The following options can enable or disable some ESTER features:
+* `--enable-hdf5`: enabled HDF5 support (default disabled)
+* `--disable-pgplot`: disable PGPLOT support (default enabled, unless libpgplot is not detected)
+* `--prefix=/some/directory`: install ESTER binaries and library in `/some/directory`
+
+Here is an example of configure:
+```shell
+ester/BUILD$ ../configure --prefix=$HOME/local CXX=icpc FC=ifort
+```
+This will configure the build in order to use Intel compiler.
