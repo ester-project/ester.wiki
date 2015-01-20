@@ -31,7 +31,7 @@ Then, can the proceed to the next step: [configure an ESTER build](#configure).
 ### Configure:
 The `configure` script is responsible for detecting you environment (compilers and libraries) and creating the Makefiles accordingly.
 
-It is preferred to build ESTER in a dedicated directory: create a directory, and enter it, then run the `configure` script specifying the path to it:
+It is preferred to build ESTER in a dedicated directory: create a directory, enter it, then run the `configure` script by specifying the path to it:
 ```shell
 ester$ mkdir BUILD
 ester/BUILD$ cd BUILD
