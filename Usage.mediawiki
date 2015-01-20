@@ -46,7 +46,7 @@ The following additional options can be used on the command line:
 * '''<code>-input_file infile</code>''': use the file <code>infile</code> as the starting point for the iteration.
 * '''<code>-i infile</code>''': same as <code>-input_file infile</code>.
 * '''<code>-o outfile</code>''': same as <code>-output_file outfile</code>. 
-* '''<code>-param_file file</code>''': where <code>file</code> contains the parameters of the stellar model to be calculated (see [[#input-paramaters| input parameters]]).
+* '''<code>-param_file file</code>''': where <code>file</code> contains the parameters of the stellar model to be calculated (see [[Usage#input-paramaters|input parameters]]).
 * '''<code>-ascii (-a)</code>''':
 * '''<code>-binary (-b)</code>''':
 * '''<code>-noplot</code>''':
