@@ -105,4 +105,5 @@ T = h5d_read(did)
 print, 'Temperature at the center: ', T[0, 0]
 
 h5d_close, did
-```h5f_close, fid
+h5f_close, fid
+```
