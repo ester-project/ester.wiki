@@ -18,6 +18,9 @@ import h5py
 f = h5py.File('star.hdf5', 'r')  # open the file 'star.hdf5' ('r' = read only)
 T = f['/star/T'][:]              # read the temperature field
 n = f['/star'].attrs['ndomains'] # read the number of domains
+
+print "T (center): " + str(T[0][0])
+print "T (equator): " + str(T[0][-1])
 ```
 
 == Fortran ==
@@ -27,7 +30,7 @@ program read_hdf5
     use hdf5
     implicit none
 
-    character*100 :: file_name = "/tmp/models/2d.hdf5"
+    character*100 :: file_name = "star.hdf5"
     integer status, error
     integer(hsize_t) :: dims(2)
     integer :: nr, nth
@@ -91,3 +94,15 @@ program read_hdf5
     call h5fclose_f(fid, error)
 end program
 ```
+== IDL ==
+
+```idl
+file = 'star.hdf5'
+fid = h5f_open(file)
+did = h5d_open(fid, '/star/T')
+T = h5d_read(did)
+
+print, 'Temperature at the center: ', T[0, 0]
+
+h5d_close, did
+```h5f_close, fid
