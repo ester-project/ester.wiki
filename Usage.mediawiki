@@ -19,8 +19,37 @@ $ ester command [options]
 </code>
 
 The available commands are:
-* '''<code>1d</code>'''
-* '''<code>2d</code>'''
-* '''<code>output</code>'''
-* '''<code>info</code>'''
-* '''<code>help</code>'''
+* '''<code>1d</code>''': calculate the structure of a 1D non-rotating star
+* '''<code>2d</code>''': calculate the structure of a 2D star
+* '''<code>output</code>''': generate a custom output file
+* '''<code>info</code>''': get information about a model file
+* '''<code>help</code>''': get help
+
+== Configuration Files ==
+The main configuration file is located at <code>$prefix/share/ester/config/star.cfg</code> (<code>replace $prefix</code> with yours, see [[Install#configure|configure]]).
+This file contains the main options for the program, which are:
+
+* '''<code>maxit</code> (default: <math>200</math>)''': maximum number of iterations. After maxit iterations, the program exits normally and the output file is saved, even if it has not completely converged.
+* '''<code>minit</code> (default: <math>1</math>)''': minimum number of iterations. It may occur that the value of the error for the first iteration is not representative. With this parameter we force the solver to do at least <code>minit</code> iterations. This parameter is superseded by <code>maxit</code>, for example if <code>maxit=5</code> and <code>minit=10</code>, the solver will do only 5 iterations.
+* '''<code>tol</code> (default: <math>1e^{-8}</math>)''': the relative tolerance for checking the convergence of the model.
+* '''<code>newton_dmax</code> (default: <math>0.5</math>)''': After one step of the Newton's method, the maximum relative change allowed for a variable is given by <code>newton_dmax</code>. If necessary the iteration is relaxed by a parameter <math>h</math>: <math>\vec x^{N+1}=\vec x^N+h \delta\vec x^N</math> according to this value. This parameter can be used to stabilize the convergence when the initial estimation is far from the solution.
+* '''<code>output_file</code> (default: <code>star.out</code>)''': name of the output file.
+* '''<code>output_mode</code>(default: <code>b</code>)''': type of the output file (<code>b</code> for binary and <code>t</code> for text output).
+* '''<code>verbose</code> (default: <code>1</code>)''': level of verbosity, from 0 (quiet) to 4.
+* '''<code>plot_device</code> (default: <code>/XSERVE</code>)''': plotting device for PGPLOT, see [http://www.astro.caltech.edu/~tjp/pgplot/ PGPLOT's documentation] for details. For output in a X window use <code>/XSERVE</code>. To disable the graphic output use <code>/NULL</code>.
+* '''<code>plot_interval</code> (default: <code>10</code>)''': minimum time in seconds to update the graphic output.
+These options can be specified in the file <code>$prefix/share/ester/config/star.cfg</code> in the form <code>
+option_name=option_value</code> (one per line) and on the command line as <code>-option_name option_value</code>.
+The options specified on the command line have precedence over those specified in the configuration file.
+
+The following additional options can be used on the command line:
+* '''<code>-input_file infile</code>''': use the file <code>infile</code> as the starting point for the iteration.
+* '''<code>-i infile</code>''': same as <code>-input_file infile</code>.
+* '''<code>-o outfile</code>''': same as <code>-output_file outfile</code>. 
+* '''<code>-param_file file</code>''': where <code>file</code> contains the parameters of the stellar model to be calculated (see [[#input-paramaters| input parameters]]).
+* '''<code>-ascii (-a)</code>''':
+* '''<code>-binary (-b)</code>''':
+* '''<code>-noplot</code>''':
+* '''<code>-vn</code>''':
+
+= Input Parameters =
