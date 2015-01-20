@@ -1,4 +1,3 @@
-=Introduction=
 The ESTER calculates the axisymmetric structure and mean flows of an isolated (non-magnetic) rotating star.
 It uses realistic physics (tabulated opacities and EOS like those of OPAL) and completely accounts for the deformation of the star.
 The mean flows are calculated self-consistently in the limit of low viscosity, so there is no need to impose an arbitrary prescription for the differential rotation of the star.
