@@ -44,25 +44,33 @@ ester/BUILD$ ../configure
 ```
 
 You can use the following variables to tune you ESTER installation:
-* **<code>CXX</code>**: the C++ compiler to use
-* **<code>FC</code>**: the Fortran compiler
-* **<code>LIBS</code>**: libraries to link with (this can be used to select the BLAS and LAPACK implementation of your choice)
-* **<code>CXXFLAGS</code>**: flags for the C++ compiler
-* **<code>LDFLAGS</code>**: flags for the linker
+* '''<code>CXX</code>''': the C++ compiler to use
+* '''<code>FC</code>''': the Fortran compiler
+* '''<code>LIBS</code>''': libraries to link with (this can be used to select the BLAS and LAPACK implementation of your choice)
+* '''<code>CXXFLAGS</code>''': flags for the C++ compiler
+* '''<code>LDFLAGS</code>''': flags for the linker
 
 The following options can enable or disable some ESTER's features:
-* **<code>--enable-hdf5</code>**: enabled HDF5 support (default disabled)
-* **<code>--disable-pgplot</code>**: disable PGPLOT support (default enabled, unless libpgplot is not detected)
-* **<code>--prefix=/some/directory</code>**: install ESTER binaries and library
-* in <code>/some/directory</code> (default is <code>/usr/local</code>)
+* '''<code>--enable-hdf5</code>''': enabled HDF5 support (default disabled)
+* '''<code>--disable-pgplot</code>''': disable PGPLOT support (default enabled, unless libpgplot is not detected)
+* '''<code>--prefix=/some/directory</code>''': install ESTER binaries and library
+* in <code>/some/directory</code> (default is <code>$HOME/local</code>)
 
-Here is an example of configure ESTER to be installed in the <code>local</code> directory of you home directory using Intel compilers:
+Here is an example to configure ESTER to be installed in home directory using Intel compilers:
 ```shell
-ester/BUILD$ ../configure --prefix=$HOME/local CXX=icpc FC=ifort
+ester/BUILD$ ../configure --prefix=$HOME CXX=icpc FC=ifort
 ```
 
 === Note on HDF5 Support ===
-When using 
+In order to compile and link programs with HDF5 library, the [http://www.hdfgroup.org/HDF5/ HDF5 Group] provides compiler wrappers (<code>h5cc</code> for C, <code>h5c++</code> for C++ and <code>h5fc</code> for Fortran).
+Therefore, when enabling HDF5 support in ESTER (<code>--enable-hdf5</code>) configure will choose <code>h5c++</code> as the C++ compiler to use.
+You can select the backend compiler used by <code>h5c++</code> by setting the environment variable <code>HDF5_CXX</code>.
+
+For instance you can enable HDF5 and use Intel compilers with:
+```shell
+ester/BUILD$ export HDF5_CXX=icpc
+ester/BUILD$ ../configure --enable-hdf5 FC=ifort
+```
 
 == Installing ==
 To compile and install ESTER you can run <code>make</code> and <code>make
