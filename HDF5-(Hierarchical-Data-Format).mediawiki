@@ -1,3 +1,5 @@
+HDF5 (Hierarchical Data Format)
+
 If you installed ESTER with HDF5 support, writing/reading to/from a file ending with <code>.hdf5</code> (<code>-i</code>and <code>-o</code> options) will write/read the file in HDF5 format.
 
 You can visualize these files with a variety of tools such as <code>hdfview</code> or <code>h5dump</code>, and you can easily read them from several languages such as <code>python</code>, <code>IDL</code> or <code>Fotran</code> (see [[HDF5#examples|examples]]).
@@ -5,9 +7,9 @@ You can visualize these files with a variety of tools such as <code>hdfview</cod
 = File format =
 An ESTER's model written in HDF5 will have the following structure:
 * a group named <code>star</code> attached to the root of the file.
-* the attributes of the simulation are attached to this group
+* the parameters of the simulation are ''<code>attributes</code>'' attached to this group
 ** for instance <code>ndomains</code> or <code>npts</code>
-* the different fields are attached to the <code>/star</code> group
+* the different fields are ''<code>datasets</code>'' attached to the <code>/star</code> group
 
 = Code Examples =
 == Python ==
@@ -16,6 +18,6 @@ You need to have the <code>h5py</code> package installed.
 import h5py
 
 f = h5py.File('star.hdf5', 'r')  # opens the file 'star.hdf5'
-T = f['/star/T'][:]              # reads the temperature field
+T = f['/star/T'][:]              # reads the temperature field (field = dataspace)
 n = f['/star'].attrs['ndomains'] # reads the number of domains
 ```
