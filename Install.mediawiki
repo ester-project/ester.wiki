@@ -1,3 +1,17 @@
+= Prerequisite =
+== Mandatory Libraries ==
+ESTER uses <code>BLAS</code>, <code>CBLAS</code> and <code>LAPACK</code> libraries. The performance of the code highly depends and the performances of these libraries. Therefore you should be careful to use an optimized and parallel implementation.
+
+The most common implementations are:
+* [http://www.netlib.org/lapack/ Netlib]: the original LAPACK implementation. It contains LAPACK and BLAS libraries, and [http://www.netlib.org/blas/#_cblas CBLAS] can be downloaded separately.
+* [http://math-atlas.sourceforge.net/ ATLAS] (Automatically Tuned Linear Algebra Software): An optimized (during installation) and parallel implementation of LAPACK, BLAS and CBLAS (be careful to to use the <code>--with-netlib-lapack-tarfile</code> configure option to build the full implementation, otherwise some functions will be missing).
+* Intel MKL: optimized and parallel version of LAPACK, BLAS and CBLAS.
+* If you have root access to the machine where you want to install ESTER, you can install <code>liblapack-dev</code> and <code>libblas-dev</code> packages to install LAPACK, BLAS and CBLAS libraries.
+
+== Optional Libraries ==
+* <code>PGPLOT</code>: is used for graphical output. It is available [http://sourceforge.net/projects/pg2plplot/ online], or in most Linux distribution, in the <code>pgplot5</code> package.
+* <code>HDF5</code>: used for standardized model input/output. It is also available [http://www.hdfgroup.org/downloads/ online], or in the <code>libhdf5-dev</code> package.
+
 = Installing =
 You can install ESTER either from the [[Install#from-the-github-repository|github repository]] or from a [[Install#from-a-source-archive|source archive]].
 
@@ -16,7 +30,7 @@ ester$ ./boostrap
 The bootstrap script requires <code>libtool</code>, <code>autoconf
 (>=2.59)</code> and <code>automake (>=1.9)</code> to be installed on your system.
 
-After this the <code>configure</code> script will be created and you can follow the instructions in the to [configure an ESTER build](#configure).
+After this the <code>configure</code> script will be created and you can follow the instructions to [[Install#configure|configure an ESTER build]].
 
 == From a source archive ==
 Extract the archive, for example with:
@@ -30,7 +44,7 @@ and enter the top source directory:
 ```shell
 $ cd ester-1.0.108
 ```
-Then, can the proceed to the next step: [[Install#configure|configure an ESTER build]].
+Then, can the proceed to the [[Install#configure|configure]] step.
 
 == Configure ==
 The <code>configure</code> script is responsible for detecting you environment (compilers and libraries) and creating the Makefiles accordingly.
