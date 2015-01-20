@@ -109,14 +109,3 @@ star:
 ```
 The `-i` option specify the input model, while `-Omega_bk` provides the
 rotation velocity as a fraction of the break-up velocity.
-
-# Running ESTER:
-```shell
-$ ester <command> <options>
-/tmp/ester-models$ ester 1d
-```
-
-Command list:
-* **`1d`**
-* **`2d`**
-* **`info`**
