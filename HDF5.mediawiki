@@ -1,6 +1,6 @@
 If you installed ESTER with [http://www.hdfgroup.org/HDF5/whatishdf5.html HDF5] (Hierarchical Data Format) support, writing/reading to/from a file ending with <code>.hdf5</code> (<code>-i</code>and <code>-o</code> options) will write/read the file in HDF5 format.
 
-You can visualize these files with a variety of tools such as <code>hdfview</code> or <code>h5dump</code>, and you can easily read them from several languages such as <code>python</code>, <code>IDL</code> or <code>Fotran</code> (see [[HDF5#examples|examples]]).
+You can visualize these files with a variety of tools such as <code>hdfview</code> or <code>h5dump</code>, and you can easily read them from several languages such as <code>python</code>, <code>IDL</code> or <code>Fotran</code> (see [[HDF5#code-examples|examples]]).
 
 = File format =
 An ESTER's model written in HDF5 will have the following structure:
