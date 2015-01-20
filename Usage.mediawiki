@@ -47,9 +47,10 @@ The following additional options can be used on the command line:
 * '''<code>-i infile</code>''': same as <code>-input_file infile</code>.
 * '''<code>-o outfile</code>''': same as <code>-output_file outfile</code>. 
 * '''<code>-param_file file</code>''': where <code>file</code> contains the parameters of the stellar model to be calculated (see [[Usage#input-paramaters|input parameters]]).
-* '''<code>-ascii (-a)</code>''':
-* '''<code>-binary (-b)</code>''':
-* '''<code>-noplot</code>''':
-* '''<code>-vn</code>''':
+* '''<code>-p file</code>''': same as <code>-param_file file</code>.
+* '''<code>-ascii</code>''': same as <code>-output_mode t</code>.
+* '''<code>-binary (-b)</code>''':  same as <code>-output_mode b</code>.
+* '''<code>-noplot</code>''':  same as <code>-plot_device /NULL</code>.
+* '''<code>-vn</code>''': same as <code>-verbose n</code>.
 
-= Input Parameters =
+== Input Parameters ==
