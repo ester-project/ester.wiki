@@ -10,7 +10,7 @@ Go to this directory and run the `bootstrap` script to create the configure.
 $ cd ester
 ester$ ./boostrap
 ```
-The bootstrap script requires `libtool`, `autoconf` and `automake` to be installed on your system.
+The bootstrap script requires `libtool`, `autoconf (>=2.59)` and `automake (>=1.9)` to be installed on your system.
 
 After this the `configure` script will be created and you can follow the instructions in the to [configure an ESTER build](#configure).
 
