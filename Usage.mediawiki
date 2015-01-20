@@ -1,15 +1,14 @@
-The ESTER code calculates the axisymmetric structure and mean flows of an isolated (non-
-magnetic) rotating star. It uses realistic physics (tabulated opacities and EOS like those of
-OPAL) and completely accounts for the deformation of the star. The mean flows are calculated
-self-consistently in the limit of low viscosity, so there is no need to impose an arbitrary prescription for the differential rotation of the star. Surface convection is not included yet, so the
-computations are limited to early-type stars, that is to stars with mass typically above ∼ 2M⊙ .
+=Introduction=
+The ESTER calculates the axisymmetric structure and mean flows of an isolated (non-magnetic) rotating star.
+It uses realistic physics (tabulated opacities and EOS like those of OPAL) and completely accounts for the deformation of the star.
+The mean flows are calculated self-consistently in the limit of low viscosity, so there is no need to impose an arbitrary prescription for the differential rotation of the star.
+Surface convection is not included yet, so the computations are limited to early-type stars, that is to stars with mass typically above <math>\sim 2M_\odot</math> .
 
 Presently, chemical evolution is not included, but it can be faked by tweaking the fractional
 abundance of hydrogen in the convective core.
 
-For a detailed description of the physics involved in the models, see Rieutord & Espinosa Lara
-2013 (arXiv:1208.4926, LNP 865, p.49) and Espinosa Lara & Rieutord 2013 (arXiv:1212.0778, in
-A&A 552, A35). The code is still in development, so new functionality will be added in future
+For a detailed description of the physics involved in the models, see Rieutord & Espinosa Lara 2013 (arXiv:1208.4926, LNP 865, p.49) and Espinosa Lara & Rieutord 2013 (arXiv:1212.0778, in A&A 552, A35).
+The code is still in development, so new functionality will be added in future
 versions.
 
 = Running ESTER =
