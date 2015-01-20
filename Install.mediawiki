@@ -1,0 +1,121 @@
+= Installing =
+You can install ESTER either from the [[Install#from-the-github-repository|github repository]] or from a [[Install#from-a-source-archive|source archive]].
+
+== From the github repository ==
+Clone the repository with:
+```shell
+$ git clone https://github.com/ester-project/ester.git
+```
+This will create a directory named ester that contains the source code of ESTER.
+Go to this directory and run the <code>bootstrap</code> script to create the configure.
+
+```shell
+$ cd ester
+ester$ ./boostrap
+```
+The bootstrap script requires <code>libtool</code>, <code>autoconf
+(>=2.59)</code> and <code>automake (>=1.9)</code> to be installed on your system.
+
+After this the <code>configure</code> script will be created and you can follow the instructions in the to [configure an ESTER build](#configure).
+
+== From a source archive ==
+Extract the archive, for example with:
+
+```shell
+$ tar xvzf ester-1.0.108.tar.gz
+```
+
+and enter the top source directory:
+
+```shell
+$ cd ester-1.0.108
+```
+Then, can the proceed to the next step: [[Install#configure|configure an ESTER build]].
+
+== Configure ==
+The <code>configure</code> script is responsible for detecting you environment (compilers and libraries) and creating the Makefiles accordingly.
+
+It is preferred to build ESTER in a dedicated directory: create a directory,
+enter it, then run the <code>configure</code> script by specifying the path to it:
+```shell
+ester$ mkdir BUILD
+ester$ cd BUILD
+ester/BUILD$ ../configure
+```
+
+You can use the following variables to tune you ESTER installation:
+* **<code>CXX</code>**: the C++ compiler to use
+* **<code>FC</code>**: the Fortran compiler
+* **<code>LIBS</code>**: libraries to link with (this can be used to select the BLAS and LAPACK implementation of your choice)
+* **<code>CXXFLAGS</code>**: flags for the C++ compiler
+* **<code>LDFLAGS</code>**: flags for the linker
+
+The following options can enable or disable some ESTER's features:
+* **<code>--enable-hdf5</code>**: enabled HDF5 support (default disabled)
+* **<code>--disable-pgplot</code>**: disable PGPLOT support (default enabled, unless libpgplot is not detected)
+* **<code>--prefix=/some/directory</code>**: install ESTER binaries and library
+* in <code>/some/directory</code> (default is <code>/usr/local</code>)
+
+Here is an example of configure ESTER to be installed in the <code>local</code> directory of you home directory using Intel compilers:
+```shell
+ester/BUILD$ ../configure --prefix=$HOME/local CXX=icpc FC=ifort
+```
+
+=== Note on HDF5 Support ===
+When using 
+
+== Installing ==
+To compile and install ESTER you can run <code>make</code> and <code>make
+install</code>:
+```shell
+ester/BUILD$ make
+ester/BUILD$ make install
+```
+<code>make install</code> is optional, it will copy ESTER's libraries and
+binaries into the directory you specified with <code>--prefix</code>.
+
+You can add the directory <code>$prefix/bin</code> to you environment variable
+<code>PATH</code> to be able to launch <code>ester</code> without the full path
+to the binary (replace <code>$prefix</code> with the directory you used during configure).
+
+== Updating the code ==
+If you installed ESTER from the github repository, getting the latest version of
+the code is as simple as running:
+```shell
+ester$ git pull
+```
+from any subdirectory of <code>ester</code>. And you can compile the new version directly
+with <code>make install</code> from the directory where you configured your installation. 
+For instance from the <code>BUILD directory</code>:
+```shell
+ester$ cd BUILD
+ester/BUILD $ make install
+```
+= Checking the Installation =
+To check the functionality of the program we are going to calculate the
+structure of a star using the default parameter's values.
+
+First create a directory where you want to save your models:
+```shell
+$ mkdir /tmp/ester-models
+$ cd /tmp/ester-models
+```
+
+We can calculate the structure of a 1D non-rotating star:
+```shell
+/tmp/ester-models$ ester 1d
+```
+
+This will create a file called <code>star.out</code> that contains the model for this star:
+
+```shell
+/tmp/ester-models$ ls 
+star.out
+```
+We can use this model as the starting point for the calculation of  2D rotating
+star:
+```shell
+/tmp/ester-models$ ester 2d -i star.out -Omega_bk 0.5
+```
+The <code>-i</code> option specify the input model, while <code>-Omega_bk</code> provides the
+rotation velocity as a fraction of the break-up velocity.
