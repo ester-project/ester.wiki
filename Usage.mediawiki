@@ -51,6 +51,26 @@ The following additional options can be used on the command line:
 * '''<code>-ascii</code>''': same as <code>-output_mode t</code>.
 * '''<code>-binary (-b)</code>''':  same as <code>-output_mode b</code>.
 * '''<code>-noplot</code>''':  same as <code>-plot_device /NULL</code>.
-* '''<code>-vn</code>''': same as <code>-verbose n</code>.
+* '''<code>-v n</code>''': same as <code>-verbose n</code>.
 
-== Input Parameters ==
+== Simulation Parameters ==
+=== 1D Stars Parameters ===
+* '''<code>ndomains</code>''': the number of sub-domains to be used.
+* '''<code>npts</code>''': the number of points in each sub-domain (comma separated list or a single value).
+* '''<code>M</code>''':
+* '''<code>X</code>''':
+* '''<code>Z</code>''':
+* '''<code>Xc</code>''':
+* '''<code>surff</code>''':
+* '''<code>Tc</code>''':
+* '''<code>pc</code>''':
+* '''<code>opa</code>''':
+* '''<code>eos</code>''':
+* '''<code>nuc</code>''':
+* '''<code>atm</code>''':
+* '''<code>core_convec</code>''':
+* '''<code>min_core_size</code>''':
+
+When input parameters are omitted, the default (in <code>$prefix/share/ester/1d_default.par</code>) are used.
+
+=== 2D Stars Parameters ===
