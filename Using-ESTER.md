@@ -1,4 +1,7 @@
-### From the github repository
+# Installing
+You can install ESTER either from the [github repository](#from-the-github-repository) or from a [source archive](#from-a-source-archive).
+
+## From the github repository
 Clone the repository with:
 ```shell
 $ git clone https://github.com/ester-project/ester.git
@@ -14,7 +17,7 @@ The bootstrap script requires `libtool`, `autoconf (>=2.59)` and `automake (>=1.
 
 After this the `configure` script will be created and you can follow the instructions in the to [configure an ESTER build](#configure).
 
-### From a source archive:
+## From a source archive
 Extract the archive, for example with:
 
 ```shell
@@ -28,7 +31,7 @@ $ cd ester-1.0.108
 ```
 Then, can the proceed to the next step: [configure an ESTER build](#configure).
 
-### Configure:
+## Configure
 The `configure` script is responsible for detecting you environment (compilers and libraries) and creating the Makefiles accordingly.
 
 It is preferred to build ESTER in a dedicated directory: create a directory, enter it, then run the `configure` script by specifying the path to it:
@@ -55,7 +58,7 @@ Here is an example of configure ESTER to be installed in the `local` directory o
 ester/BUILD$ ../configure --prefix=$HOME/local CXX=icpc FC=ifort
 ```
 
-### Installing
+## Installing
 To compile and install ESTER you can run `make` and `make install`:
 ```shell
 ester/BUILD$ make
@@ -64,3 +67,56 @@ ester/BUILD$ make install
 `make install` is optional, it will copy ESTER's libraries and binaries into the directory you specified with `--prefix`.
 
 You can add the directory `$prefix/bin` to you environment variable `PATH` to be able to launch `ester` without the full path to the binary (replace `$prefix` with the directory you used during configure).
+
+## Updating the code
+If you installed ESTER from the github repository, getting the latest version of
+the code is as simple as running:
+```shell
+ester$ git pull
+```
+from any subdirectory of `ester`. And you can compile the new version directly
+with `make install` from the directory where you configured your installation. 
+For instance from the `BUILD directory`:
+```shell
+ester$ cd BUILD
+ester/BUILD $ make install
+```
+## Checking the Installation
+To check the functionality of the program we are going to calculate the
+structure of a star using the default parameter's values.
+
+First create a directory where you want to save your models:
+```shell
+$ mkdir /tmp/ester-models
+$ cd /tmp/ester-models
+```
+
+We can calculate the structure of a 1D non-rotating star:
+```shell
+/tmp/ester-models$ ester 1d
+```
+
+This will create a file called `star.out` that contains the model for this star:
+
+```shell
+/tmp/ester-models$ ls 
+star.out
+```
+We can use this model as the starting point for the calculation of  2D rotating
+star:
+```shell
+/tmp/ester-models$ ester 2d -i star.out -Omega_bk 0.5
+```
+The `-i` option specify the input model, while `-Omega_bk` provides the
+rotation velocity as a fraction of the break-up velocity.
+
+# Running ESTER:
+```shell
+$ ester <command> <options>
+/tmp/ester-models$ ester 1d
+```
+
+Command list:
+* **`1d`**
+* **`2d`**
+* **`info`**
