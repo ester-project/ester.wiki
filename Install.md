@@ -34,7 +34,7 @@ The `configure` script is responsible for detecting you environment (compilers a
 It is preferred to build ESTER in a dedicated directory: create a directory, enter it, then run the `configure` script by specifying the path to it:
 ```shell
 ester$ mkdir BUILD
-ester/BUILD$ cd BUILD
+ester$ cd BUILD
 ester/BUILD$ ../configure
 ```
 
