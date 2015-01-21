@@ -11,6 +11,24 @@ An ESTER's model written in HDF5 will have the following structure:
 ** for instance <code>ndomains</code> or <code>npts</code>
 * the different fields are ''<code>datasets</code>'' attached to the <code>/star</code> group
 
+Fields present in ESTER's models are:
+* <code>/star/G</code>: the stream function <math>\phi</math>.
+* <code>/star/N2</code>: the squared Brunt-Väisälä frequency (in <math>rd^2 /s^2</math>).
+* <code>/star/R</code>: radius of domain's boundary.
+* <code>/star/T</code>: temperature.
+* <code>/star/X</code>: hydrogen abundance.
+* <code>/star/Y</code>: helium abundance.
+* <code>/star/Z</code>: metal abundance.
+* <code>/star/nuc.eps</code>: nuclear reaction.
+* <code>/star/p</code>: pressure.
+* <code>/star/phi</code>: gravitational potential.
+* <code>/star/phiex</code>: gravitational potential in the external domain.
+* <code>/star/r</code>: radius of collocation points.
+* <code>/star/rho</code>: density.
+* <code>/star/th</code>: colatitude.
+* <code>/star/w</code>: angular velocity (<math>\omega</math>).
+* <code>/star/z</code>: radial variable (<math>\zeta</math>).
+
 = Code Examples =
 == Python ==
 You need to have the <code>h5py</code> package installed.
