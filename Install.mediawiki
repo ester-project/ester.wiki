@@ -75,17 +75,6 @@ Here is an example to configure ESTER to be installed in home directory using In
 ester/BUILD$ ../configure --prefix=$HOME CXX=icpc FC=ifort
 ```
 
-=== Note on HDF5 Support ===
-In order to compile and link programs with HDF5 library, the [http://www.hdfgroup.org/HDF5/ HDF Group] provides compiler wrappers (<code>h5cc</code> for C, <code>h5c++</code> for C++ and <code>h5fc</code> for Fortran).
-Therefore, when enabling HDF5 support in ESTER (<code>--enable-hdf5</code>) configure will choose <code>h5c++</code> as the C++ compiler to use.
-You can select the backend compiler used by <code>h5c++</code> by setting the environment variable <code>HDF5_CXX</code>.
-
-For instance you can enable HDF5 and use Intel compilers with:
-```shell
-ester/BUILD$ export HDF5_CXX=icpc
-ester/BUILD$ ../configure --enable-hdf5 FC=ifort
-```
-
 == Installing ==
 To compile and install ESTER you can run <code>make</code> and <code>make
 install</code>:
