@@ -36,13 +36,13 @@ After this the <code>configure</code> script will be created and you can follow 
 Extract the archive, for example with:
 
 ```shell
-$ tar xvzf ester-1.0.108.tar.gz
+$ tar xvzf ester-1.1.0rc1.tar.gz
 ```
 
 and enter the top source directory:
 
 ```shell
-$ cd ester-1.0.108
+$ cd ester-1.1.0rc1
 ```
 Then, can the proceed to the [[Install#configure|configure]] step.
 
