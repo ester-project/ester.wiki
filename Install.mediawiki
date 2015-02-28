@@ -135,7 +135,7 @@ rotation velocity as a fraction of the break-up velocity (<math>\Omega_k = \sqrt
 
 == Prepare your computer with the required libraries ==
 
-=== Example 1: plain Linux distribution with GNU compilers ===
+=== Plain Linux distribution with GNU compilers ===
 
 We give here as an example, the way we installed ESTER on a plain PC equipped with Ubuntu 14.04. 
 
@@ -170,5 +170,5 @@ $ make install
 If the computer is well prepared, everything should go smoothly and the configure should find all it needs.
 If something goes wrong, you may have a look to the config.log file for a hint.
 
-After installation is made, executable files are in <code>ester-1.1.0rc3/local/bin</code> (i.e. the path of the prefix/bin), where you will find <bf>ester-check-models</bf>, that you should run to validate the installation.
+After installation is made, executable files are in <code>ester-1.1.0rc3/local/bin</code> (i.e. the path of the prefix/bin), where you will find <code>ester-check-models</code>, that you should run to validate the installation.
 
