@@ -133,8 +133,23 @@ rotation velocity as a fraction of the break-up velocity (<math>\Omega_k = \sqrt
 
 = Tutorial =
 We give here as an example, the way we installed ESTER on a plain PC equipped with Ubuntu 14.04. 
-== Prepare the required libraries ==
+
+== Prepare your computer with the required libraries ==
 
 * under Ubuntu 14.04, you will easily install liblapack-dev and liblapack3 with the package manager. This also automatically install libblas-dev and libblas3 .
 * We also recommend installing the pgplot5 package as it just needs an additional click!
-* Next is the installation of cblas: this is not pre-compiled software of the distribution so you need to download it from the web, namely [http://www.netlib.org/blas/blast-forum/cblas.tgz cblas.tgz] 
+* Next is the installation of cblas: this is not pre-compiled software of the distribution so you need to download it from the web, namely [http://www.netlib.org/blas/blast-forum/cblas.tgz cblas.tgz]. After unpacking the tarball and making the library, you should copy the file cblas.h to /usr/local/include and the file cblas_LINUX.a to /usr/local/lib/libcblas.a .
+
+== Prepare the ester programme ==
+
+* Download the tarball [http://ester-project.github.io/ester/download/ester-1.1.0rc3.tar.gz ESTER] and unpack it; for instance: 
+```shell
+$ tar zxf ester-1.1.0rc3.tar.gz 
+$ cd ester-1.1.0rc3
+$ mkdir local
+$ mkdir build
+$ cd build
+$ ../configure --prefix=the-absolute-path/ester-1.1.0rc3/local
+$ make
+$ make install
+```
