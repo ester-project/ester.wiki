@@ -148,11 +148,11 @@ We give here as an example, the way we installed ESTER on a plain PC equipped wi
 === On a Linux distribution with intel compilers ===
 * If you have intel compilers, ifort and icpc, then things should be simpler. Usually, mkl contains the full lapack, blas, cblas bundle. Just install pgplot5.
 
-=== pgplot in non standard places ===
-* It may happen that you have not access to the root part of your machine and the pgplot should be install on your $HOME.
-
 === MacIntosh installation ===
 Yes it is possible to run ESTER on a Mac.
+
+=== PGPLOT in non standard places ===
+* It may happen that you have not access to the root part of your machine and the pgplot should be install on your $HOME.
 
 == Prepare the ester programme ==
 
