@@ -133,16 +133,26 @@ rotation velocity as a fraction of the break-up velocity (<math>\Omega_k = \sqrt
 
 = Tutorial for an installation =
 
-== On a plain Linux distribution ==
+== Prepare your computer with the required libraries ==
+
+=== Example 1: plain Linux distribution with GNU compilers ===
 
 We give here as an example, the way we installed ESTER on a plain PC equipped with Ubuntu 14.04. 
 
-=== Prepare your computer with the required libraries ===
 
 * First check that your computer has the gfortran, gcc, g++ compilers.
 * under Ubuntu 14.04, you will easily install liblapack-dev and liblapack3 with the package manager. This also automatically install libblas-dev and libblas3 .
 * We also recommend installing the pgplot5 package as it just needs an additional click!
 * Next is the installation of cblas: this is not pre-compiled software of the distribution so you need to download it from the web, namely [http://www.netlib.org/blas/blast-forum/cblas.tgz cblas.tgz]. After unpacking the tarball and making the library, you should copy the file cblas.h to /usr/local/include and the file cblas_LINUX.a to /usr/local/lib/libcblas.a .
+
+=== On a Linux distribution with intel compilers ===
+* If you have intel compilers, ifort and icpc, then things should be simpler. Usually, mkl contains the full lapack, blas, cblas bundle. Just install pgplot5.
+
+=== pgplot in non standard places ===
+* It may happen that you have not access to the root part of your machine and the pgplot should be install on your $HOME.
+
+=== MacIntosh installation ===
+Yes it is possible to run ESTER on a Mac.
 
 == Prepare the ester programme ==
 
@@ -161,3 +171,4 @@ If the computer is well prepared, everything should go smoothly and the configur
 If something goes wrong, you may have a look to the config.log file for a hint.
 
 After installation is made, executable files are in ester-1.1.0rc3/local/bin, where you will find ester-check-models, that you should run to validate the installation.
+
