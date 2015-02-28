@@ -170,5 +170,5 @@ $ make install
 If the computer is well prepared, everything should go smoothly and the configure should find all it needs.
 If something goes wrong, you may have a look to the config.log file for a hint.
 
-After installation is made, executable files are in ester-1.1.0rc3/local/bin, where you will find ester-check-models, that you should run to validate the installation.
+After installation is made, executable files are in <code>ester-1.1.0rc3/local/bin</code> (i.e. the path of the prefix/bin), where you will find <bf>ester-check-models</bf>, that you should run to validate the installation.
 
