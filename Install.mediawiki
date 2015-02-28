@@ -130,3 +130,11 @@ star:
 ```
 The <code>-i</code> option specify the input model, while <code>-Omega_bk</code> provides the
 rotation velocity as a fraction of the break-up velocity (<math>\Omega_k = \sqrt{\frac{GM}{R_e^3}}</math>).
+
+= Tutorial =
+We give here as an example, the way we installed ESTER on a plain PC equipped with Ubuntu 14.04. 
+== Prepare the required libraries ==
+
+* under Ubuntu 14.04, you will easily install liblapack-dev and liblapack3 with the package manager. This also automatically install libblas-dev and libblas3 .
+* We also recommend installing the pgplot5 package as it just needs an additional click!
+* Next is the installation of cblas: this is not pre-compiled software of the distribution so you need to download it from the web, namely [http://www.netlib.org/blas/blast-forum/cblas.tgz cblas.tgz] 
