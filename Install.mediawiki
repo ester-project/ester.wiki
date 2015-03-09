@@ -152,8 +152,11 @@ We give here as an example, the way we installed ESTER on a plain PC equipped wi
 === MacIntosh installation ===
 You can install Ester on Mac by following the exact same instruction as on a Linux machine. However you should set carefully the linker flags since Mac tends install libraries in different location than on Linux.
 For instance, for the linker to find le X11 library, you should use <code>-L/opt/X11</code> and, if the gfortran library is installed in <code>/usr/local/gfortran/lib</code>, you should alos add <code>-L/usr/local/gfortran/lib</code>.
+
 On Mac 10.10 you should be able to install Ester with:
-<code>./configure LDFLAGS="-L/opt/X11 -L/usr/local/gfortran/lib"</code>
+```shell
+./configure LDFLAGS="-L/opt/X11 -L/usr/local/gfortran/lib"
+```
 
 === PGPLOT in non standard places ===
 * It may happen that you have not access to the root part of your machine and the pgplot should be install on your $HOME.
