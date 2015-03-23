@@ -151,7 +151,24 @@ We give here as an example, the way we installed ESTER on a plain PC equipped wi
 
 === MacIntosh installation ===
 You can install Ester on Mac by following the same instructions as on a Linux machine. However you should set carefully the linker flags since Mac tends to install libraries in different location than Linux. As an example, here are the steps followed for the installation on a "naked" MacBook Pro.
-For instance, for the linker to find le X11 library, you should use <code>-L/opt/X11</code> and, if the gfortran library is installed in <code>/usr/local/gfortran/lib</code>, you should alos add <code>-L/usr/local/gfortran/lib</code>.
+*First check that the compilers gfortran, gcc, g++ (for instance) are installed
+*Then you need the linear algebra libraries: [http://www.netlib.org/blas/#_cblas cblas.tgz], [http://www.netlib.org/lapack/lapack-3.5.0.tgz lapack-3.5.0.tgz], [http://www.netlib.org/blas/blas.tgz blas.tgz]. These sources need to be compiled. The compilation requires that you tune the make.inc file (lapack and blas) or the makefile.in (in cblas). In the compiler options, you should add the <code>-m64</code> to insure 64-bit computations. Once these libraries are ready, move them to /usr/local/lib as libblas.a, libcblas.a and liblapack.a. Move also cblas.h to /usr/local/include
+* At this stage the ESTER code can be compiled if no graphical output is needed during the runs. Just download the current version of [http://ester-project.github.io/ester/download/ester-1.1.0rc3.tar.gz ester.tgz] and let's go:
+```shell
+ester$ mkdir local
+ester$ mkdir BUILD
+ester$ cd BUILD
+ester/BUILD$ ../configure --prefix=/absolute_path/ester/local LDFLAGS="-L/usr/local/gfortran/lib" CXXFLAGS="-I/usr/local/include/"
+ester$ make
+ester$ make install
+ester$ cd ../local/bin
+ester$ ./ester-check-models
+```
+At this stage the code should run!
+
+=== MacIntosh installation with pgplot ===
+
+This installation is more involved. First steps are the same as before, but now you need to install pgplot from scratch, in fact from [ftp://ftp.astro.caltech.edu/pub/pgplot/pgplot5.2.tar.gz pgplot]. Note that for mac os x, you should download the patches from [http://mingus.as.arizona.edu/~bjw/software/pgplot_fix.html this page]. An important tuning concerns the place of the X11 library which is installed in /opt/X11 with XQuartz. So when using <code> configure </code>, you should use <code>-L/opt/X11</code> for the path of libraries.
 
 On Mac 10.10 you should be able to install Ester with:
 ```shell
