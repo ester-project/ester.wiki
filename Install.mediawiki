@@ -168,7 +168,7 @@ At this stage the code should run!
 
 === MacIntosh installation with pgplot ===
 
-This installation is more involved. First steps are the same as before, but now you need to install pgplot from scratch, in fact from [ftp://ftp.astro.caltech.edu/pub/pgplot/pgplot5.2.tar.gz pgplot]. Note that for mac os x, you should download the patches from [http://mingus.as.arizona.edu/~bjw/software/pgplot_fix.html this page]. An important tuning concerns the place of the X11 library which is installed in /opt/X11 with XQuartz. So when using <code> configure </code>, you should add <code>-L/opt/X11</code> for the path of libraries.
+This installation is more involved. First steps are the same as before, but now you need to install pgplot from scratch, in fact from [ftp://ftp.astro.caltech.edu/pub/pgplot/pgplot5.2.tar.gz pgplot]. Note that for mac os x, you should download the patches from [http://mingus.as.arizona.edu/~bjw/software/pgplot_fix.html this page]. An important tuning concerns the place of the X11 library which is installed in /opt/X11 with XQuartz. So when using <code> configure </code>, you should add <code>-L/opt/X11</code> to the path of libraries.
 
 On Mac 10.10 you should be able to install Ester with:
 ```shell
