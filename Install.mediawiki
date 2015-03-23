@@ -150,7 +150,7 @@ We give here as an example, the way we installed ESTER on a plain PC equipped wi
 * If you have intel compilers, ifort and icpc, then things should be simpler. Usually, mkl contains the full lapack, blas, cblas bundle. Just install pgplot5.
 
 === MacIntosh installation ===
-You can install Ester on Mac by following the exact same instruction as on a Linux machine. However you should set carefully the linker flags since Mac tends install libraries in different location than on Linux.
+You can install Ester on Mac by following the same instructions as on a Linux machine. However you should set carefully the linker flags since Mac tends to install libraries in different location than Linux. As an example, here are the steps followed for the installation on a "naked" MacBook Pro.
 For instance, for the linker to find le X11 library, you should use <code>-L/opt/X11</code> and, if the gfortran library is installed in <code>/usr/local/gfortran/lib</code>, you should alos add <code>-L/usr/local/gfortran/lib</code>.
 
 On Mac 10.10 you should be able to install Ester with:
