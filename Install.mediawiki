@@ -142,7 +142,7 @@ We give here as an example, the way we installed ESTER on a plain PC equipped wi
 
 * First check that your computer has the gfortran, gcc, g++ compilers.
 * under Ubuntu 14.04, you will easily install liblapack-dev and liblapack3 with the package manager. This also automatically install libblas-dev and libblas3 .
-* We also recommend installing the pgplot5 package as it just needs an additional click!
+* We also recommend installing the pgplot5 package as it just needs an additional click! However, you need to check that libX11 is installed. Under Ubuntu 14.04, the package libx11-dev is needed.
 * Next is the installation of cblas: this is not pre-compiled software of the distribution so you need to download it from the web, namely [http://www.netlib.org/blas/blast-forum/cblas.tgz cblas.tgz]. After unpacking the tarball and making the library, you should copy the file cblas.h to /usr/local/include and the file cblas_LINUX.a to /usr/local/lib/libcblas.a .
 * If you wish to install HDF5 (recommended), look for the package '<code>libhdf5-dev</code>' and install it. There are some other HDF5-related packages that may be downloaded, none are appropriate for ESTER installation.
 
