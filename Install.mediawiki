@@ -137,7 +137,7 @@ rotation velocity as a fraction of the break-up velocity (<math>\Omega_k = \sqrt
 
 === Plain Linux distribution with GNU compilers ===
 
-We give here as an example, the way we installed ESTER on a plain PC equipped with Ubuntu 14.04. 
+We give here as an example, the way we installed ESTER on a plain PC equipped with Ubuntu 14.04; it has also been tested with Ubuntu 16.04.
 
 
 * First check that your computer has the gfortran, gcc, g++ compilers.
