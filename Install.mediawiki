@@ -25,7 +25,7 @@ Go to this directory and run the <code>bootstrap</code> script to create the con
 
 ```shell
 $ cd ester
-ester$ ./boostrap
+ester$ ./bootstrap
 ```
 The bootstrap script requires <code>libtool</code>, <code>autoconf
 (>=2.59)</code> and <code>automake (>=1.9)</code> to be installed on your system.
