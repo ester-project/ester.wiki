@@ -9,7 +9,7 @@ The most common implementations are:
 * If you have root access to the machine where you want to install ESTER, you can install <code>liblapack-dev</code> and <code>libblas-dev</code> packages to install LAPACK, BLAS and CBLAS libraries.
 
 == Optional Libraries ==
-* <code>PGPLOT</code>: is used for graphical output. It is available [http://sourceforge.net/projects/pg2plplot/ online], or in most Linux distribution, in the <code>pgplot5</code> package.
+* <code>PGPLOT</code>: was used for graphical output during runtime. It is available [http://sourceforge.net/projects/pg2plplot/ online], or in most Linux distribution, in the <code>pgplot5</code> package. The use of PGPLOT is however now deprecated and replaced by the MATPLOTLIB library.
 * <code>HDF5</code>: used for standardized model input/output. It is also available [http://www.hdfgroup.org/downloads/ online], or in the <code>libhdf5-dev</code> package.
 
 = Installing =
@@ -69,6 +69,7 @@ You can use the following variables to tune you ESTER installation:
 The following options can enable or disable some ESTER's features:
 * '''<code>--enable-hdf5</code>''': enabled HDF5 support (default disabled)
 * '''<code>--disable-pgplot</code>''': disable PGPLOT support (default enabled, unless libpgplot is not detected)
+* '''<code>--disable-plt</code>''': disable the link to matplotlib (default enabled). Option to be used if you run the code in batch or if problems arise with the GTK backend...
 * '''<code>--prefix=/some/directory</code>''': install ESTER binaries and library
 * in <code>/some/directory</code> (default is <code>$HOME/local</code>)
 
