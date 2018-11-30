@@ -1,0 +1,139 @@
+# Prerequisite
+## Mandatory Libraries
+ESTER uses ``BLAS``, ``CBLAS`` and ``LAPACK`` libraries. The performance of the code highly depends and the performances of these libraries. Therefore you should be careful to use an optimized and parallel implementation. You will also need ``python`` in order to run ester. ESTER now uses ``cmake`` as a build system, you will need it to compile the code.
+
+The most common implementations are:
+* [http://www.netlib.org/lapack/](Netlib): the original LAPACK implementation. It contains LAPACK and BLAS libraries, and [http://www.netlib.org/blas/#_cblas](CBLAS) can be downloaded separately.
+* [http://math-atlas.sourceforge.net/](ATLAS) (Automatically Tuned Linear Algebra Software): An optimized (during installation) and parallel implementation of LAPACK, BLAS and CBLAS (be careful to to use the ``--with-netlib-lapack-tarfile`` configure option to build the full implementation, otherwise some functions will be missing).
+* Intel MKL: optimized and parallel version of LAPACK, BLAS and CBLAS.
+* If you have root access to the machine where you want to install ESTER, you can install ``liblapack-dev`` and ``libblas-dev`` packages to install LAPACK, BLAS and CBLAS libraries.
+
+## Optional Libraries
+* <code>HDF5</code>: used for standardized model input/output. It is also available [http://www.hdfgroup.org/downloads/ online], or in the <code>libhdf5-dev</code> package.
+
+# Installing
+In order to install ester on your machine:
+
+## Download the code from the github repository
+Clone the repository with:
+```shell
+$ git clone https://github.com/ester-project/ester.git
+```
+This will create a directory named ester that contains the source code of ESTER. Go to this directory, and create a build directory:
+
+```shell
+$ cd ester
+mkdir build
+```
+
+## Configure and check all dependencies are installed
+Ensure you are in the ``build`` directory and run:
+```shell
+cmake ..
+```
+### cmake options
+You pass several options to ``cmake`` in order to configure your build:
+ - ``-DCMAKE_CXX_COMPILER=icpc`` will tell cmake to use ``icpc`` as compiler for C++
+ - ``-DCMAKE_Fortran_COMPILER=ifort`` will configure cmake to use Intel compiler for Fortran
+ - ``-DCMAKE_INSTALL_PREFIX=$HOME/local`` will tell cmake to install ester into ``$HOME/local`` (by default, cmake will try to install to ``/usr/local``
+
+Here is an example to configure ESTER to be installed in home directory using Intel compilers:
+```shell
+ester/build$ cmake .. --DCMAKE_INSTALL_PREFIX=$HOME -DCMAKE_CXX_COMPILER=icpc -DCMAKE_Fortran_COMPILER=ifort
+```
+
+## Installing
+One ESTER is correctly installed, you can run ``make`` and ``make install`` in order to install it on your system:
+```shell
+ester/build$ make -j4
+ester/build$ make install
+```
+
+# Updating the code
+If you installed ESTER from the github repository, getting the latest version of
+the code is as simple as running:
+```shell
+ester$ git pull
+```
+from any subdirectory of <code>ester</code>. And you can compile the new version directly
+with <code>make install</code> from the directory where you configured your installation. 
+For instance from the <code>BUILD directory</code>:
+```shell
+ester$ cd build
+ester/build $ make install
+```
+# Checking the Installation
+To check the functionality of the program we are going to calculate the
+structure of a star using the default parameter's values.
+
+First create a directory where you want to save your models:
+```shell
+$ mkdir /tmp/ester-models
+$ cd /tmp/ester-models
+```
+
+We can calculate the structure of a 1D non-rotating star:
+```shell
+/tmp/ester-models$ ester 1d
+```
+
+This will create a file called <code>star.out</code> that contains the model for this star:
+
+```shell
+/tmp/ester-models$ ls 
+star.out
+```
+We can use this model as the starting point for the calculation of  2D rotating
+star:
+```shell
+/tmp/ester-models$ ester 2d -i star.out -Omega_bk 0.5
+```
+The <code>-i</code> option specify the input model, while <code>-Omega_bk</code> provides the
+rotation velocity as a fraction of the break-up velocity (<math>\Omega_k = \sqrt{\frac{GM}{R_e^3}}</math>).
+
+# Tutorial for an installation
+
+## Prepare your computer with the required libraries
+
+### Plain Linux distribution with GNU compilers
+
+We give here as an example, the way we installed ESTER on a plain PC equipped with Ubuntu 14.04; it has also been tested with Ubuntu 16.04.
+
+* First check that your computer has the gfortran, gcc, g++ compilers.
+* under Ubuntu 14.04, you will easily install liblapack-dev and liblapack3 with the package manager. This also automatically install libblas-dev and libblas3 .
+* We also recommend installing the pgplot5 package as it just needs an additional click! However, you need to check that libX11 is installed. Under Ubuntu 14.04, the package libx11-dev is needed.
+* Next is the installation of cblas: this is not pre-compiled software of the distribution so you need to download it from the web, namely [http://www.netlib.org/blas/blast-forum/cblas.tgz cblas.tgz]. After unpacking the tarball and making the library, you should copy the file cblas.h to /usr/local/include and the file cblas_LINUX.a to /usr/local/lib/libcblas.a .
+* If you wish to install HDF5 (recommended), look for the package '<code>libhdf5-dev</code>' and install it. There are some other HDF5-related packages that may be downloaded, none are appropriate for ESTER installation.
+* When all the foregoing softs are ready
+```shell
+$ cd your_ester_directory
+ester$ mkdir local
+ester$ mkdir BUILD
+ester$ cd BUILD
+ester/BUILD$ cmake .. -DCMAKE_INSTALL_PREFIX=/absolute_path/ester/local
+ester/BUILD$ make
+ester/BUILD$ make install
+ester/BUILD$ cd ../local/bin
+ester/BUILD$ ester-check-models
+```
+that's it!
+
+### On a Linux distribution with intel compilers
+* If you have intel compilers, ifort and icpc, then things should be simpler. Usually, mkl contains the full lapack, blas, cblas bundle. Just install pgplot5.
+
+### MacIntosh installation
+You can install Ester on Mac by following the same instructions as on a Linux machine. However you should set carefully the linker flags since Mac tends to install libraries in different location than Linux. As an example, here are the steps followed for the installation on a "naked" MacBook Pro.
+*First check that the compilers gfortran, gcc, g++ (for instance) are installed
+*Then you need the linear algebra libraries: [http://www.netlib.org/blas/#_cblas cblas.tgz], [http://www.netlib.org/lapack/lapack-3.5.0.tgz lapack-3.5.0.tgz], [http://www.netlib.org/blas/blas.tgz blas.tgz]. These sources need to be compiled. The compilation requires that you tune the make.inc file (lapack and blas) or the makefile.in (in cblas). In the compiler options, you should add the <code>-m64</code> to insure 64-bit computations. Once these libraries are ready, move them to /usr/local/lib as libblas.a, libcblas.a and liblapack.a. Move also cblas.h to /usr/local/include
+* At this stage the ESTER code can be compiled if no graphical output is needed during the runs. Just download the current version of [http://ester-project.github.io/ester/download/ester-1.1.0rc3.tar.gz ester.tgz] and let's go:
+```shell
+ester$ mkdir local
+ester$ mkdir BUILD
+ester$ cd BUILD
+ester/BUILD$ ../configure --prefix=/absolute_path/ester/local LDFLAGS="-L/usr/local/gfortran/lib" CXXFLAGS="-I/usr/local/include/"
+ester$ make
+ester$ make install
+ester$ cd ../local/bin
+ester$ ./ester-check-models
+```
+At this stage the code should run!
