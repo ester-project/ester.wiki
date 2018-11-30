@@ -29,7 +29,8 @@ mkdir build
 ## Configure and check all dependencies are installed
 Ensure you are in the ``build`` directory and run:
 ```shell
-cmake ..
+cd build
+cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/local
 ```
 ### cmake options
 You pass several options to ``cmake`` in order to configure your build:
