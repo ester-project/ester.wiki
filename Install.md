@@ -40,7 +40,7 @@ You pass several options to ``cmake`` in order to configure your build:
 
 Here is an example to configure ESTER to be installed in home directory using Intel compilers:
 ```shell
-ester/build$ cmake .. --DCMAKE_INSTALL_PREFIX=$HOME -DCMAKE_CXX_COMPILER=icpc -DCMAKE_Fortran_COMPILER=ifort
+ester/build$ cmake .. -DCMAKE_INSTALL_PREFIX=$HOME -DCMAKE_CXX_COMPILER=icpc -DCMAKE_Fortran_COMPILER=ifort
 ```
 
 ## Installing
