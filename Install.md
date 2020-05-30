@@ -49,7 +49,7 @@ Once ESTER is correctly installed, you can run ``make`` and ``make install`` in 
 ester/build$ make -j4
 ester/build$ make install
 ```
-You also need to tune your paths for instance to have access to the appropriate python library. Note that on the latest Ubuntu version (20.04), python2.7 is deprecated, and only python3 (actually 3.8) runs completely. So, for instance, you may implement in your .cshrc (or any equivalent):
+You also need to tune your paths to have access to the appropriate python library. Note that in the latest Ubuntu version (20.04), python2.7 is deprecated, and only python3 (actually 3.8) runs completely. So, for instance, you may implement in your .cshrc (or any equivalent):
 
 ```shell
 setenv PYTHONPATH $HOME/Ester/local/lib/python3/dist-packages/
