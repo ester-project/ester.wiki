@@ -3,8 +3,8 @@
 ESTER uses ``BLAS``, ``CBLAS`` and ``LAPACK`` libraries. The performance of the code highly depends and the performances of these libraries. Therefore you should be careful to use an optimized and parallel implementation. You will also need ``python`` in order to run ester. ESTER now uses ``cmake`` as a build system, you will need it to compile the code.
 
 The most common implementations are:
-* The original [LAPACK](http://www.netlib.org/lapack/) implementation is on http://www.netlib.org/lapack/. It contains LAPACK and BLAS libraries, and [http://www.netlib.org/blas/#_cblas](CBLAS) can be downloaded separately.
-* [http://math-atlas.sourceforge.net/](ATLAS) (Automatically Tuned Linear Algebra Software): An optimized (during installation) and parallel implementation of LAPACK, BLAS and CBLAS (be careful to to use the ``--with-netlib-lapack-tarfile`` configure option to build the full implementation, otherwise some functions will be missing).
+* The original [LAPACK](http://www.netlib.org/lapack/) implementation is on http://www.netlib.org/lapack/. It contains LAPACK and BLAS libraries, and [CBLAS](http://www.netlib.org/blas/#_cblas) can be downloaded separately.
+* [ATLAS](http://math-atlas.sourceforge.net/) (Automatically Tuned Linear Algebra Software): An optimized (during installation) and parallel implementation of LAPACK, BLAS and CBLAS (be careful to to use the ``--with-netlib-lapack-tarfile`` configure option to build the full implementation, otherwise some functions will be missing).
 * Intel MKL: optimized and parallel version of LAPACK, BLAS and CBLAS.
 * If you have root access to the machine where you want to install ESTER, you can install ``liblapack-dev`` and ``libblas-dev`` packages to install LAPACK, BLAS and CBLAS libraries.
 
