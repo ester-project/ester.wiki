@@ -8,8 +8,9 @@ The most common implementations are:
 * Intel MKL: optimized and parallel version of LAPACK, BLAS and CBLAS.
 * If you have root access to the machine where you want to install ESTER, you can install ``liblapack-dev`` and ``libblas-dev`` packages to install LAPACK, BLAS and CBLAS libraries.
 
-## Optional Libraries
 * <code>HDF5</code>: used for standardized model input/output. It is also available [http://www.hdfgroup.org/downloads/ online], or in the <code>libhdf5-dev</code> package.
+
+* <code>SWIG</code> is a software development tool that connects programs written in C and C++ with a variety of high-level programming languages. Using linux-ubuntu, SWIG is easily installed with ``sudo apt-get install swig''
 
 # Installing
 In order to install ester on your machine:
