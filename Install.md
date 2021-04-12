@@ -25,12 +25,18 @@ ester 2d -i M3.h5 -Omega_bk 0.3 -o M3O3.h5 # generate a 2D model rotating at 30%
 ```
 You are ready to play with ESTER.
 
-Installation on a Macintosh machine may be painful. If you are in a hurry then the use of 'docker' is recommended. So you first install the docker app (docker desktop); then download the image (see above)
+Installation on a Macintosh machine may be painful. If you are in a hurry then the use of 'docker' is recommended. So you first install the docker app (docker desktop); then download the image (see above), and then
 
 ```shell
 xhost +localhost
 docker run -it -e DISPLAY=host.docker.internal:0 esterproject/2021:03
+mkdir runs
+cd runs
+ester 1d -noplot -M 3 -o M3.h5 # generate a 1D 3 solar mass ZAMS model
+ester 2d -noplot -i M3.h5 -Omega_bk 0.3 -o M3O3.h5 
 ```
+Here you will note that we added the -noplot option, since the we cannot display 
+python plots at the moment (12/4/2021): under debugging....
 
 
 # Prerequisite for a complete installation
