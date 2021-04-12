@@ -29,7 +29,7 @@ Installation on a Macintosh machine may be painful. If you are in a hurry then t
 
 ```shell
 xhost +localhost
-docker run --it -e DISPLAY=host.docker.internal:0 esterproject/2021:03
+docker run -it -e DISPLAY=host.docker.internal:0 esterproject/2021:03
 ```
 
 
