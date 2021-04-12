@@ -15,15 +15,16 @@ sudo docker run -it --user=1000:1000 --env="DISPLAY" --volume="/tmp/.X11-unix:/t
 
 you are logged on the virtual machine where ESTER can run. Just try:
 
+```shell
 mkdir runs
 cd runs
 ester 1d -M 3 -o M3.h5 # generate a 1D 3 solar mass ZAMS model
 ester 2d -i M3.h5 -Omega_bk 0.3 -o M3O3.h5 # generate a 2D model rotating at 30% of the equatorial Keplerian angular velocity
-
+```
 You are ready to play with ESTER.
 
 
-# Prerequisite for complete installation
+# Prerequisite for a complete installation
 ## Mandatory Libraries
 ESTER uses ``BLAS``, ``CBLAS`` and ``LAPACK`` libraries. The performance of the code highly depends and the performances of these libraries. Therefore you should be careful to use an optimized and parallel implementation. You will also need ``python`` in order to run ester. ESTER now uses ``cmake`` as a build system, you will need it to compile the code.
 
