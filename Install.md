@@ -36,7 +36,7 @@ cd runs
 ester 1d -M 3 -o M3.h5 # generate a 1D 3 solar mass ZAMS model
 ester 2d -i M3.h5 -Omega_bk 0.3 -o M3O3.h5 
 ```
-Note that if you have probelm with graphical display, try the -noplot option (ester 1d -noplot...). 
+Note that if you have problem with graphical display, try the -noplot option (ester 1d -noplot...). 
 
 
 # Prerequisite for a complete installation
