@@ -7,12 +7,14 @@ You may install docker with the guidelines: https://docs.docker.com/engine/insta
 
 Download the image with:
 
+```shell
 sudo docker pull esterproject/2021:03
-
+```
 Then:
 
+```shell
 sudo docker run -it --user=1000:1000 --env="DISPLAY" --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" esterproject/2021:03
-
+```
 you are logged on the virtual machine where ESTER can run. Just try:
 
 ```shell
