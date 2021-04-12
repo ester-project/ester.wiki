@@ -25,6 +25,9 @@ ester 2d -i M3.h5 -Omega_bk 0.3 -o M3O3.h5 # generate a 2D model rotating at 30%
 ```
 You are ready to play with ESTER.
 
+Installation on a Macintosh machine may be painful. If you are in a hurry then the use of 'docker' is recommended. So you first install the docker app; then download image 
+
+
 
 # Prerequisite for a complete installation
 ## Mandatory Libraries
