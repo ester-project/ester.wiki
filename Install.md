@@ -138,7 +138,7 @@ star:
 /tmp/ester-models$ ester 2d -i star.out -Omega_bk 0.5
 ```
 The <code>-i</code> option specify the input model, while <code>-Omega_bk</code> provides the
-rotation velocity as a fraction of the break-up velocity ($\Omega_k = \sqrt{\frac{GM}{R_e^3}}$).
+rotation velocity as a fraction of the break-up velocity $\Omega_k = \sqrt{\frac{GM}{R_e^3}}$.
 
 # Tutorial for an installation
 
