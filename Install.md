@@ -53,6 +53,8 @@ The most common implementations are:
 
 * <code>SWIG</code> is a software development tool that connects programs written in C and C++ with a variety of high-level programming languages. Using linux-ubuntu, SWIG is easily installed with ``sudo apt-get install swig''
 
+* <code>Boost</code> a C++ library that can be obtained with sudo apt-get install libboost-all-dev
+
 # Installing
 In order to install ester on your machine:
 
@@ -60,6 +62,10 @@ In order to install ester on your machine:
 Clone the repository with:
 ```shell
 $ git clone https://github.com/ester-project/ester.git
+```
+or (better)
+```shell
+$ git clone git@github.com:ester-project/ester.git
 ```
 This will create a directory named ester that contains the source code of ESTER. Go to this directory, and create a build directory:
 
@@ -94,7 +100,7 @@ ester/build$ make install
 You also need to tune your paths to have access to the appropriate python library. Note that in the latest Ubuntu version (20.04), python2.7 is deprecated, and only python3 (actually 3.8) runs completely. So, for instance, you may implement in your .cshrc (or any equivalent):
 
 ```shell
-setenv PYTHONPATH $HOME/local/lib/python3/dist-packages/
+setenv PYTHONPATH $HOME/local/lib/python3/dist-packages/:$HOME/local/lib/python3/dist-packages/ester/
 setenv LD_LIBRARY_PATH $HOME/local/lib/
 ```
 
