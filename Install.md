@@ -85,13 +85,12 @@ You pass several options to ``cmake`` in order to configure your build:
  - ``-DCMAKE_CXX_COMPILER=icpc`` will tell cmake to use ``icpc`` as compiler for C++
  - ``-DCMAKE_Fortran_COMPILER=ifort`` will configure cmake to use Intel compiler for Fortran
  - ``-DCMAKE_INSTALL_PREFIX=$HOME/local`` will tell cmake to install ester into ``$HOME/local`` (by default, cmake will try to install to ``/usr/local``
-Another option used recently (Feb. 2025):
- - CC=/usr/bin/gcc-14 CXX=/usr/bin/g++-14 FC=gfortran-14 cmake .. -Wno-dev -DCMAKE_INSTALL_PREFIX=$HOME/ester/local -DPYTHON_NUMPY_INCLUDE_DIR=$HOME/miniforge3/envs/py312/lib/python3.12/site-packages/numpy/_core/include/
 
 
-Here is an example to configure ESTER to be installed in home directory using Intel compilers:
+Here are two examples to configure ESTER to be installed in home directory using Intel compilers:
 ```shell
 ester/build$ cmake .. -DCMAKE_INSTALL_PREFIX=$HOME -DCMAKE_CXX_COMPILER=icpc -DCMAKE_Fortran_COMPILER=ifort
+ester/build$ CC=/usr/bin/gcc-14 CXX=/usr/bin/g++-14 FC=gfortran-14 cmake .. -Wno-dev -DCMAKE_INSTALL_PREFIX=$HOME/ester/local -DPYTHON_NUMPY_INCLUDE_DIR=$HOME/miniforge3/envs/py312/lib/python3.12/site-packages/numpy/_core/include/
 ```
 
 ## Installing
@@ -107,7 +106,7 @@ setenv ESTER $HOME/ester
 setenv PYTHONPATH $HOME/local/lib/python3/dist-packages/:$HOME/local/lib/python3/dist-packages/ester/
 setenv LD_LIBRARY_PATH $HOME/local/lib/
 ```
-Note that specifying the environment variable ESTER is now crucial. It allows the code to know where the files of Solar_compositions are.
+Note that **specifying the environment variable ESTER is now crucial**. It allows the code to know where the files of Solar_compositions are.
 
 # Updating the code
 If you installed ESTER from the github repository, getting the latest version of
