@@ -181,6 +181,16 @@ that's it!
 * If you have intel compilers, ifort and icpc, then things should be simpler. Usually, mkl contains the full lapack, blas, cblas bundle. Just install pgplot5.
 
 ### MacIntosh installation
+
+Installation on MacIntosh has raised many difficulties. Very recently (January 2025), we find an elegant solution based on the packaging software <code>nix</code>, which work for OS versions after 11. Once, nix is installed then run the command:
+
+```shell
+nix-shell -p '(import (fetchGit { url="https://github.com/4D-STAR/ester"; ref="evolution_nix"; } ) {})'
+```
+and that's all.
+
+For the sake of history and if it may help, here are the recommendations we use to give:
+
 You can install Ester on Mac by following the same instructions as on a Linux machine. However you should set carefully the linker flags since Mac tends to install libraries in different location than Linux. As an example, here are the steps followed for the installation on a "naked" MacBook Pro.
 *First check that the compilers gfortran, gcc, g++ (for instance) are installed
 *Then you need the linear algebra libraries: [http://www.netlib.org/blas/#_cblas cblas.tgz], [http://www.netlib.org/lapack/lapack-3.5.0.tgz lapack-3.5.0.tgz], [http://www.netlib.org/blas/blas.tgz blas.tgz]. These sources need to be compiled. The compilation requires that you tune the make.inc file (lapack and blas) or the makefile.in (in cblas). In the compiler options, you should add the <code>-m64</code> to insure 64-bit computations. Once these libraries are ready, move them to /usr/local/lib as libblas.a, libcblas.a and liblapack.a. Move also cblas.h to /usr/local/include
