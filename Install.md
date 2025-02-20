@@ -182,7 +182,7 @@ that's it!
 
 ### MacIntosh installation
 
-Installation on MacIntosh has raised many difficulties. Very recently (January 2025), we find an elegant solution based on the packaging software <code>nix</code>, which work for OS versions after 11. Once, nix is installed then run the command:
+Installation on MacIntosh has raised many difficulties. Very recently (January 2025), we find an elegant solution based on the packaging software <code>nix</code>, which works for OS versions later than 11. Once, <code>nix</code> is installed then run the command:
 
 ```shell
 nix-shell -p '(import (fetchGit { url="https://github.com/4D-STAR/ester"; ref="evolution_nix"; } ) {})'
