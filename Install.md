@@ -119,7 +119,7 @@ cd $HOME/ester/tables/op_mono
 your_fortran_compiler convert_txt_to_binary_hybrid.F90 -o convert_mono
 convert_mono
 ```
-Note that the size of file OP_mono_master_grid_MESA_emesh.txt is 7.4Gb. To be useful this is processed to a binary file with the fortran script convert_txt_to_binary_hybrid.F90, which generates OP_mono_master_grid_MESA_emesh.bin . The use of this latter is much quicker than the original text file, which can now be removed.
+Note that the size of file <code>OP_mono_master_grid_MESA_emesh.txt</code> is 7.4Gb. To be useful this is processed to a binary file with the fortran script <code>convert_txt_to_binary_hybrid.F90</code>, which generates <code>OP_mono_master_grid_MESA_emesh.bin</code> . The use of this latter is much quicker than the original text file, which can now be removed.
 
 # Updating the code
 If you installed ESTER from the github repository, getting the latest version of
