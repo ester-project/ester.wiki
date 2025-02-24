@@ -108,6 +108,19 @@ setenv LD_LIBRARY_PATH $HOME/local/lib/
 ```
 Note that **specifying the environment variable ESTER is now crucial**. It allows the code to know where the files of Solar_compositions are.
 
+## Additional data
+If you want to use monochromatic opacity tables, namely using the <code>-opa mono</code> option, you need to download the opacity data file:
+
+```shell
+wget https://zenodo.org/records/6858178/files/OP_mono_master_grid_MESA_emesh.txt.xz
+xz -d OP_mono_master_grid_MESA_emesh.txt.xz
+mv mono_master_grid_MESA_emesh.txt $HOME/ester/tables/op_mono
+cd $HOME/ester/tables/op_mono
+your_fortran_compiler convert_txt_to_binary_hybrid.F90 -o convert_mono
+convert_mono
+```
+Note that the size of file OP_mono_master_grid_MESA_emesh.txt is 7.4Gb. To be useful this is processed to a binary file with the fortran script convert_txt_to_binary_hybrid.F90, which generates OP_mono_master_grid_MESA_emesh.bin . The use of this latter is much quicker than the original text file, which can now be removed.
+
 # Updating the code
 If you installed ESTER from the github repository, getting the latest version of
 the code is as simple as running:
