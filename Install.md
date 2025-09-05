@@ -195,14 +195,14 @@ that's it!
 
 ### MacIntosh installation
 
-Installation on MacIntosh has raised many difficulties. Very recently (January 2025), we find an elegant solution based on the packaging software <code>nix</code>, which works for OS versions later than 11. Once, <code>nix</code> is installed then run the command:
+Installation on MacIntosh has raised many difficulties. Very recently (January 2025), we find an elegant solution based on the packaging software <code>nix</code>, which works for OS versions later than 11. Once <code>nix</code> is installed, then run the command:
 
 ```shell
 nix-shell -p '(import (fetchGit { url="https://github.com/4D-STAR/ester"; ref="evolution_nix"; } ) {})'
 ```
 and that's all.
 
-For the sake of history and if it may help, here are the recommendations we use to give:
+For the sake of history and if it may help, here are the recommendations we used to give:
 
 You can install Ester on Mac by following the same instructions as on a Linux machine. However you should set carefully the linker flags since Mac tends to install libraries in different location than Linux. As an example, here are the steps followed for the installation on a "naked" MacBook Pro.
 *First check that the compilers gfortran, gcc, g++ (for instance) are installed
