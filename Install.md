@@ -1,4 +1,6 @@
-# If you don't want bothering with the installation: you can use "docker"
+# If you don't want bothering with the installation: you can use "docker" or "nix"
+
+For nix instructions, see [here](#nix-based-installation-for-macintosh-and-linux-systems).
 
 docker provides you with a sort of virtual machine where everything needed ESTER is ready.
 
@@ -193,14 +195,31 @@ that's it!
 ### On a Linux distribution with intel compilers
 * If you have intel compilers, ifort and icpc, then things should be simpler. Usually, mkl contains the full lapack, blas, cblas bundle. Just install pgplot5.
 
-### MacIntosh installation
+### Nix-based installation for Macintosh and Linux systems
 
-Installation on MacIntosh has raised many difficulties. Very recently (January 2025), we find an elegant solution based on the packaging software <code>nix</code>, which works for OS versions later than 11. Once <code>nix</code> is installed, then run the command:
+Installation on Macintosh has raised many difficulties. Very recently (January 2025), we found an elegant solution based on the packaging software <code>nix</code>, which works for OS versions later than 11. The instructions below also work for any Linux distribution.
+
+First, install Nix following the instructions at https://nixos.org/download/. Alternatively, you can use the following one-liner for installing [Determinate Nix](https://github.com/DeterminateSystems/nix-installer)
 
 ```shell
-nix-shell -p '(import (fetchGit { url="https://github.com/4D-STAR/ester"; ref="evolution_nix"; } ) {})'
+curl -fsSL https://install.determinate.systems/nix | sh -s -- install --determinate
 ```
-and that's all.
+
+Once <code>nix</code> is installed and configured, clone the [ester repository](https://github.com/ester-project/ester), cd to it and run the command
+
+```shell
+nix-build  --out-link build
+```
+
+This will create a `build` directory with the ester executables. You can test the installation with
+
+```shell
+./build/bin/star1d -M 5 -noplot
+```
+- Note 1: Don't forget to point the `ESTER` environment variable to where you cloned ester before running the above command.
+- Note 2: Optionally, you can run `export PATH=$ESTER/build/bin/:$PATH` to call `star1d` and the other ester commands directly (without the need of ./build/bin).
+- Note 3: If you modify any of the source files, you can recompile by calling the `nix-build` command again.
+
 
 For the sake of history and if it may help, here are the recommendations we used to give:
 
